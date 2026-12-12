@@ -44,6 +44,7 @@
     listOn: '<svg class="ic fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg>',
     back: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
     share: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M8 7.5l4-4 4 4"/><path d="M6 11.5H5v9h14v-9h-1"/></svg>',
+    chev: '<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
     down: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
     check: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     close: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -140,6 +141,7 @@
     if (path === "/parent") return { name: "parent" };
     return { name: "explore" };
   }
+  let howOpen = false; /* whether "How Cluedrop works" is open, kept across repaints */
   let page = null, depth = 0, sheetOpen = false, lastFocus = null;
   const scrollMem = {};
   if (location.pathname === "/calendar" || location.pathname === "/trail") history.replaceState({ d: 0 }, "", "/season");
@@ -224,7 +226,7 @@
    * header frosts over once anything slides under it, and each section rises into place the first
    * time it comes into view. Everything is skipped when the device asks for less motion. */
   const lessMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const REVEAL = [".how > .h2", ".how-steps > li", ".disc-head", ".fchips", "#results > .grp", "#results > .cards > li", "#results > .scope", "#results > .empty",
+  const REVEAL = [".how-d > summary", ".how-steps > li", ".disc-head", ".fchips", "#results > .grp", "#results > .cards > li", "#results > .scope", "#results > .empty",
     ".about > section", ".about > .fine", ".lhead", ".lside", ".lbody > :not(.desc)", ".desc > section",
     ".main:not(.explore) > :not(.lpage):not(.cards)", ".main:not(.explore) > .cards > li"].join(",");
   const SKY_LAG = 0.5; /* the sky holds back this share of the scroll, so it feels far behind the city */
@@ -392,13 +394,14 @@
         '<input id="q" type="search" placeholder="Search activities, like “pitch”" autocomplete="off" value="' + esc(state.query) + '"><button type="submit" class="btn">Search</button></form>' +
       '<div class="hero-grade" role="group" aria-label="Your grade"><span>I’m in grade</span>' + [9, 10, 11, 12].map(g => '<button type="button" data-g="' + g + '" aria-pressed="' + (state.grade === g) + '">' + g + "</button>").join("") + "</div>" +
       '<p class="hero-note"><button type="button" class="linkbtn" data-scroll="discover">Browse ' + n + " verified opportunities</button>, " + open + " open right now. Free, with no account.</p></div></section>";
-    const how = '<section class="how wrap" aria-labelledby="howH"><h2 class="h2" id="howH">How Cluedrop works</h2><ol class="how-steps">' +
+    /* Folded away by default: a row you open with the arrow beside the heading */
+    const how = '<section class="how wrap" aria-labelledby="howH"><details class="how-d"' + (howOpen ? " open" : "") + '><summary><h2 class="h2" id="howH">How Cluedrop works' + I.chev + '</h2></summary><ol class="how-steps">' +
       '<li><span class="hn">1</span><h3>Find what fits you</h3><p>Pick your grade, then narrow it down to competitions, programs or free ones. Every listing says what it is in plain words.</p>' +
         '<div class="mini" aria-hidden="true"><div class="card">' + tile(dm) + '<span class="c-b"><span class="c-t">' + esc(dm.name) + '</span><span class="tags"><span class="tag s ' + status(dm).cls + '">' + esc(status(dm).short) + '</span><span class="tag">' + esc(teamTag(dm)) + "</span></span></span></div></div></li>" +
       '<li><span class="hn">2</span><h3>Know exactly how to get in</h3><p>Each listing has the steps in order, who to ask and what to say. For most, we’ll even write the message for you to send.</p>' +
         '<div class="mini" aria-hidden="true"><div class="mini-step"><span class="ck"></span><span><b>' + esc(ref.t) + '</b><span class="btn sm">Write the message for me</span></span></div></div></li>' +
       '<li><span class="hn">3</span><h3>Never miss a deadline</h3><p>Save what you’re doing and add every date to your phone’s calendar. It updates itself if a date changes.</p>' +
-        '<div class="mini" aria-hidden="true"><div class="mini-cal"><small>' + esc(dayText(ref)) + '</small><b>' + esc(sh.short + ": " + ref.t) + "</b><small>All day, with a reminder the day before</small></div></div></li></ol></section>";
+        '<div class="mini" aria-hidden="true"><div class="mini-cal"><small>' + esc(dayText(ref)) + '</small><b>' + esc(sh.short + ": " + ref.t) + "</b><small>All day, with a reminder the day before</small></div></div></li></ol></details></section>";
     const discover = '<section class="discover wrap" id="discover" aria-labelledby="discH"><div class="disc-head"><h2 class="h2" id="discH">Discover opportunities</h2>' +
       '<p class="disc-sub">' + (state.grade && !state.allGrades ? forGrade + " verified opportunities for Grade " + state.grade + ", closing soonest first." : n + " verified opportunities, closing soonest first.") + "</p></div>" +
       '<div class="fchips" role="group" aria-label="Show">' + FILTERS.map(f => '<button type="button" class="fchip" data-f="' + f[0] + '" aria-pressed="' + (state.filter === f[0]) + '">' + f[1] + (f[0] === "saved" && state.picks.length ? " (" + state.picks.length + ")" : "") + "</button>").join("") + "</div>" +
@@ -641,6 +644,7 @@
     const box = $("#results"); if (box) box.innerHTML = listHtml();
     drawDrift(false);
   });
+  document.addEventListener("toggle", e => { if (e.target.matches && e.target.matches(".how-d")) howOpen = e.target.open; }, true);
   document.addEventListener("submit", e => {
     if (!e.target.matches("[data-search]")) return;
     e.preventDefault();

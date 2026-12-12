@@ -101,7 +101,14 @@ a.chip{padding:7px 12px}
 .clear{padding-bottom:112px;background:linear-gradient(transparent,var(--bg) 200px)}
 
 /* How it works */
-.how .h2{margin-top:40px}
+.how .h2{margin-top:40px;justify-content:flex-start;align-items:center;gap:6px}
+/* The arrow points right when folded and turns down when open */
+.how-d>summary{list-style:none;cursor:pointer;width:max-content;max-width:100%;border-radius:10px}
+.how-d>summary::-webkit-details-marker{display:none}
+.how-d>summary:focus-visible{outline:2px solid var(--primary);outline-offset:4px}
+.chev{width:22px;height:22px;stroke-width:2.4;color:var(--sub);transition:transform .3s var(--ease),color .3s var(--ease)}
+.how-d>summary:hover .chev{color:var(--text)}
+.how-d[open] .chev{transform:rotate(90deg)}
 .how-steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .how-steps>li{padding:18px;border-radius:18px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
 .hn{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--ink);font-weight:700}
@@ -351,7 +358,7 @@ a.card:hover{box-shadow:inset 0 0 0 1.5px var(--primary)}
 .hero.intro .hero-in>:nth-child(5){animation-delay:.32s}
 @media (prefers-reduced-motion:no-preference){.hero-sky.back,.drift-sky{will-change:transform}}
 @media (prefers-reduced-motion:reduce){
-  .panel,.card,.csave,.hd,.chip,.iconbtn,.dlinks a,.rv.in{transition:none}
+  .panel,.card,.csave,.hd,.chip,.iconbtn,.dlinks a,.rv.in,.chev{transition:none}
   .rv{opacity:1;translate:none}
   .hero.intro *{animation:none}
 }
