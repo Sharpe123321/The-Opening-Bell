@@ -28,7 +28,7 @@
   else root.OB_DATA = data;
 })(typeof self !== "undefined" ? self : this, function () {
   return {
-    CHECKED: "2026-11-24",
+    CHECKED: "2026-12-12",
     SEASON: "2026–27",
     TYPES: [
       ["pitch", "Pitch & startup"], ["deca", "DECA"], ["case", "Case competitions"],
@@ -44,31 +44,31 @@
     },
     LISTINGS: [
       {
-        id: "shad", tk: "SHAD", short: "Shad", name: "Shad 2027", org: "Shad Canada", type: "summer", what: "A month-long summer program at a Canadian university, or online",
-        grades: [10, 11], lastGrade: 11, gradeNote: "Open to students currently in Grade 10 or 11",
+        id: "shad", tk: "SHAD", short: "Shad", name: "Shad 2027", org: "Shad Canada", type: "summer",
+        what: "A month-long summer program at a Canadian university, or online",
+        grades: [10, 11],
+        lastGrade: 11,
+        gradeNote: "Open to students currently in Grade 10 or 11",
         free: false,
         cost: "Free to apply. 2027 program fee: $7,875 live-in or $3,975 virtual. If you get an offer, a $750 deposit secures your spot.",
         costShort: "Free to apply · $7,875 live-in or $3,975 virtual if accepted",
         aid: "Need-based fee assistance, up to the full cost",
         where: "Campuses across Canada, or online",
         entry: "Apply yourself online: a profile, written answers, your latest report card and a reference",
-        window: { from: "2026-09-15", to: "2027-01-06" }, boardWhat: "Final deadline",
+        window: { from: "2026-09-15", to: "2027-01-06" },
+        boardWhat: "Final deadline",
         can: [
           { k: "ok", t: "Free to apply", s: "If accepted: $7,875 live-in or $3,975 virtual, with need-based aid up to the full cost" },
           { k: "warn", t: "You need a teacher reference", s: "and your latest report card. Shad's advice is to ask your teacher early." }
         ],
         steps: [
-          { id: "reference", by: "2026-11-27", t: "Ask a teacher to be your reference", who: "teacher", ask: "reference" },
-          { id: "open", by: "2026-12-04", t: "Open the free application and read every question", who: "you", href: "https://www.shad.ca/apply" },
-          { id: "draft", by: "2026-12-18", t: "Finish a full draft of your application", who: "you", note: "Write about something you actually built, organized or fixed. Specific beats impressive." },
+          { id: "reference", by: "2026-12-14", t: "Ask a teacher to be your reference", who: "teacher", ask: "reference" },
+          { id: "open", by: "2026-12-15", t: "Open the free application and read every question", who: "you", href: "https://www.shad.ca/apply" },
+          { id: "draft", by: "2026-12-29", t: "Finish a full draft of your application", who: "you", note: "Write about something you actually built, organized or fixed. Specific beats impressive." },
           { id: "submit", by: "2027-01-06", t: "Submit by 11:59 pm ET", who: "you", official: true }
         ],
         asks: {
-          reference: {
-            to: "teacher", title: "Ask for a reference", subject: "Reference for my Shad 2027 application",
-            hint: "Ask in person first if you can, then send this so they have the details in writing. Shad's own advice is to ask early.",
-            msg: "Hi [Mr./Ms. ______],\n\nI'm applying to Shad 2027, and the application asks for a reference. Would you be willing to be my reference?\n\nApplications close {deadline}, so I wanted to ask you early.\n\nThank you,\n[Your name]\n\nAbout Shad: {link}"
-          }
+          reference: { to: "teacher", title: "Ask for a reference", subject: "Reference for my Shad 2027 application", hint: "Ask in person first if you can, then send this so they have the details in writing. Shad's own advice is to ask early.", msg: "Hi [Mr./Ms. ______],\n\nI'm applying to Shad 2027, and the application asks for a reference. Would you be willing to be my reference?\n\nApplications close {deadline}, so I wanted to ask you early.\n\nThank you,\n[Your name]\n\nAbout Shad: {link}" }
         },
         dates: [
           { d: "2026-11-08", k: "deadline", t: "Early application deadline" },
@@ -96,36 +96,32 @@
         src: { url: "https://www.shad.ca/faqs/", name: "shad.ca", kind: "organizer" }
       },
       {
-        id: "diamond", tk: "DMND", short: "Diamond", name: "Diamond Challenge 2027", org: "Horn Entrepreneurship, University of Delaware", type: "pitch", what: "Build a business or social venture idea with your team, and pitch it",
-        grades: [9, 10, 11, 12], gradeNote: "Ages 14–18 on the submission deadline",
+        id: "diamond", tk: "DMND", short: "Diamond", name: "Diamond Challenge 2027", org: "Horn Entrepreneurship, University of Delaware", type: "pitch",
+        what: "Build a business or social venture idea with your team, and pitch it",
+        grades: [9, 10, 11, 12],
+        gradeNote: "Ages 14–18 on the submission deadline",
         free: false,
-        cost: "No entry fee is listed in the official rules. Confirm with the organizer.", costShort: "No entry fee listed",
+        cost: "No entry fee is listed in the official rules. Confirm with the organizer.",
+        costShort: "No entry fee listed",
         where: "Open worldwide",
         team: { min: 2, max: 4, extra: "plus one adult advisor aged 21 or older" },
-        window: { from: "2026-09-16", to: "2027-01-14" }, boardWhat: "Submission due",
+        window: { from: "2026-09-16", to: "2027-01-14" },
+        boardWhat: "Submission due",
         can: [
           { k: "warn", t: "You need a team", s: "{team}. You can't enter alone." },
           { k: "warn", t: "You need an adult advisor", s: "Any adult aged 21 or older, listed with contact details on your submission" },
           { k: "ok", t: "No entry fee listed", s: "in the official rules" }
         ],
         steps: [
-          { id: "team", by: "2026-11-30", t: "Form your team", who: "friends", ask: "team" },
-          { id: "advisor", by: "2026-11-30", t: "Ask an adult aged 21 or older to be your advisor", who: "parent", ask: "advisor" },
-          { id: "problem", by: "2026-12-11", t: "Pick your problem and talk to at least five people who have it", who: "you", note: "Judges reward evidence that people want it more than a polished deck." },
+          { id: "team", by: "2026-12-16", t: "Form your team", who: "friends", ask: "team" },
+          { id: "advisor", by: "2026-12-16", t: "Ask an adult aged 21 or older to be your advisor", who: "parent", ask: "advisor" },
+          { id: "problem", by: "2026-12-23", t: "Pick your problem and talk to at least five people who have it", who: "you", note: "Judges reward evidence that people want it more than a polished deck." },
           { id: "write", by: "2027-01-08", t: "Write the 3–5 page concept and record the intro video", who: "you" },
           { id: "submit", by: "2027-01-14", t: "Submit by 5:00 pm ET", who: "you", official: true, href: "https://diamondchallenge.org/competition/" }
         ],
         asks: {
-          team: {
-            to: "friends", title: "Invite your team",
-            hint: "Send it to your group chat. Each student can only be on one team.",
-            msg: "Want to do the Diamond Challenge with me? It's a pitch competition for high school students aged 14–18. Teams are {team}, plus an adult advisor. Submissions are due {deadline}.\n\nDetails: {link}"
-          },
-          advisor: {
-            to: "parent", title: "Ask an adult to be your advisor", subject: "Can you be our Diamond Challenge advisor?",
-            hint: "The advisor must be 21 or older. Their contact details go on your submission.",
-            msg: "Hi [Mom/Dad/______],\n\nI'm entering the Diamond Challenge with a team, and every team needs an adult advisor aged 21 or older, listed with contact details on our submission. Would you be our advisor?\n\nOur submission is due {deadline}.\n\nDetails: {link}"
-          }
+          team: { to: "friends", title: "Invite your team", hint: "Send it to your group chat. Each student can only be on one team.", msg: "Want to do the Diamond Challenge with me? It's a pitch competition for high school students aged 14–18. Teams are {team}, plus an adult advisor. Submissions are due {deadline}.\n\nDetails: {link}" },
+          advisor: { to: "parent", title: "Ask an adult to be your advisor", subject: "Can you be our Diamond Challenge advisor?", hint: "The advisor must be 21 or older. Their contact details go on your submission.", msg: "Hi [Mom/Dad/______],\n\nI'm entering the Diamond Challenge with a team, and every team needs an adult advisor aged 21 or older, listed with contact details on our submission. Would you be our advisor?\n\nOur submission is due {deadline}.\n\nDetails: {link}" }
         },
         dates: [
           { d: "2027-01-14", k: "deadline", t: "Submission deadline, 5:00 pm ET" },
@@ -206,30 +202,31 @@
         src: { url: "https://deca.ca/v2/join/", name: "deca.ca", kind: "organizer" }
       },
       {
-        id: "blueocean", tk: "BLUE", short: "Blue Ocean", name: "Blue Ocean Student Entrepreneur Competition 2027", org: "Blue Ocean Student Entrepreneurs", type: "pitch", what: "Record a 5-minute pitch video for a business idea, fully online",
-        grades: [9, 10, 11, 12], gradeNote: "Any high school student",
-        free: true, cost: "Free, including the mini-course", costShort: "Free",
+        id: "blueocean", tk: "BLUE", short: "Blue Ocean", name: "Blue Ocean Student Entrepreneur Competition 2027", org: "Blue Ocean Student Entrepreneurs", type: "pitch",
+        what: "Record a 5-minute pitch video for a business idea, fully online",
+        grades: [9, 10, 11, 12],
+        gradeNote: "Any high school student",
+        free: true,
+        cost: "Free, including the mini-course",
+        costShort: "Free",
         where: "Open worldwide",
         team: { min: 1, max: 5 },
-        window: { to: "2027-02-21" }, boardWhat: "Pitch video due",
+        window: { to: "2027-02-21" },
+        boardWhat: "Pitch video due",
         can: [
           { k: "ok", t: "Free and fully online", s: "Registering, the mini-course and submitting all cost nothing" },
           { k: "ok", t: "Enter alone or with friends", s: "Teams can be {team}" },
           { k: "warn", t: "Register first to get the mini-course", s: "The competition is built around it, and there are no late entries." }
         ],
         steps: [
-          { id: "register", by: "2026-12-04", t: "Register to unlock the free mini-course", who: "you", href: "https://blueoceancompetition.org/compete/" },
-          { id: "team", by: "2026-12-11", t: "Decide: enter alone, or invite friends", who: "friends", ask: "team" },
-          { id: "course", by: "2027-01-08", t: "Finish the free mini-course", who: "you" },
+          { id: "register", by: "2026-12-18", t: "Register to unlock the free mini-course", who: "you", href: "https://blueoceancompetition.org/compete/" },
+          { id: "team", by: "2027-01-06", t: "Decide: enter alone, or invite friends", who: "friends", ask: "team" },
+          { id: "course", by: "2027-01-15", t: "Finish the free mini-course", who: "you" },
           { id: "record", by: "2027-02-12", t: "Script and record your 5-minute pitch", who: "you", note: "Use their pitch template. Judges score your idea against the blue ocean method." },
           { id: "submit", by: "2027-02-21", t: "Upload to YouTube and submit by midnight your time", who: "you", official: true }
         ],
         asks: {
-          team: {
-            to: "friends", title: "Invite friends to your team",
-            hint: "This is optional. You can enter alone.",
-            msg: "Want to enter the Blue Ocean Student Entrepreneur Competition with me? It's free and online: a 5-minute video pitch for a new business idea. Teams can be {team}. The deadline is {deadline}.\n\nDetails: {link}"
-          }
+          team: { to: "friends", title: "Invite friends to your team", hint: "This is optional. You can enter alone.", msg: "Want to enter the Blue Ocean Student Entrepreneur Competition with me? It's free and online: a 5-minute video pitch for a new business idea. Teams can be {team}. The deadline is {deadline}.\n\nDetails: {link}" }
         },
         dates: [
           { d: "2027-02-21", k: "deadline", t: "Pitch submission deadline, midnight your time" },
@@ -308,24 +305,29 @@
         grades: [10, 11, 12],
         gradeNote: "High school students in Grades 10 to 12. No experience required.",
         free: false,
-        cost: "2027 fee not posted yet",
-        costShort: "2027 fee not posted yet",
-        where: "London, ON (May 1). Also Montreal, Calgary and Vancouver.",
+        cost: "$60 participation fee, paid only if you accept a spot",
+        costShort: "$60 if you accept a spot",
+        where: "London, ON (May 1). Also Montreal and Vancouver (April 10) and Calgary (April 24).",
         entry: "Apply on your own. Ivey places you on a team with students from other schools.",
-        next: { soon: true, label: "Ivey says 2027 applications open soon", note: "Ivey hasn't posted a date yet." },
+        window: { to: "2027-02-18" },
+        boardWhat: "Applications close",
         can: [
           { k: "ok", t: "No team needed", s: "You apply on your own and work with students from other schools" },
-          { k: "warn", t: "Applications aren't open yet", s: "Ivey says they open soon. Its page has a sign-up to hear first." }
+          { k: "warn", t: "Two short written answers", s: "Why you want to attend, and three strengths you'd bring. Up to 250 words each." },
+          { k: "warn", t: "$60 if you accept a spot", s: "You only pay if Ivey offers you a place and you take it" }
         ],
         steps: [
-          { id: "alert", by: "2026-11-30", t: "Sign up on Ivey's page to hear when applications open", who: "you", href: "https://www.ivey.uwo.ca/high-school-case-competitions/" },
-          { id: "apply", by: "tba", t: "Apply as soon as applications open", who: "you", note: "Ivey says applications open soon. You apply on your own." },
+          { id: "answers", by: "2027-02-04", t: "Draft your two answers: why you want to attend, and three strengths you'd bring", who: "you", note: "Each answer can be up to 250 words." },
+          { id: "apply", by: "2027-02-18", t: "Apply on Ivey's form by 11:59 pm ET", who: "you", href: "https://www.tfaforms.com/5240351", official: true, note: "You apply on your own and choose the city you want to compete in." },
+          { id: "offer", by: "2027-03", t: "Watch your email, and accept your offer before its deadline", who: "you", note: "Ivey says every applicant hears back in March. The $60 participation fee is due by the same deadline, so ask a parent ahead of time." },
           { id: "practise", by: "2027-04-23", t: "Practise a full case: read it, decide, and present your answer", who: "you", note: "A good answer has one recommendation, three reasons, a plan and the main risks." }
         ],
         asks: {},
         dates: [
-          { d: "2027-04-10", k: "event", t: "Montreal, Selwyn House School" },
-          { d: "2027-04-24", k: "event", t: "Calgary and Vancouver" },
+          { d: "2027-02-18", k: "deadline", t: "Applications close, 11:59 pm ET" },
+          { d: "2027-03", k: "result", t: "Every applicant hears back in March" },
+          { d: "2027-04-10", k: "event", t: "Montreal (Selwyn House School) and Vancouver (Mulgrave School)" },
+          { d: "2027-04-24", k: "event", t: "Calgary, Strathcona-Tweedsmuir School" },
           { d: "2027-05-01", k: "event", t: "London, Ontario, at Ivey Business School" }
         ],
         about: {
@@ -341,7 +343,8 @@
           ]
         },
         parent: [
-          { t: "Plan the trip", s: "Competitions run on Saturdays in London (May 1), Montreal, Calgary and Vancouver." }
+          { t: "$60, only if they accept a spot", s: "Ivey charges a $60 participation fee if your teen is offered a place and accepts it." },
+          { t: "Plan the trip", s: "Competitions run on Saturdays: London (May 1), Montreal and Vancouver (April 10), and Calgary (April 24). It's a full day, about 8:30 am to 5:00 pm." }
         ],
         src: { url: "https://www.ivey.uwo.ca/high-school-case-competitions/", name: "ivey.uwo.ca", kind: "organizer" }
       },
@@ -363,7 +366,7 @@
           { k: "warn", t: "Everyone registers themselves", s: "Each team member registers with exactly the same team name" }
         ],
         steps: [
-          { id: "outreach", by: "2026-12-04", t: "Fill in Rotman's Junior Outreach form to hear when registration opens", who: "you", href: "https://rotmancommerce.utoronto.ca/future-students/?p=2006" },
+          { id: "outreach", by: "2026-12-18", t: "Fill in Rotman's Junior Outreach form to hear when registration opens", who: "you", href: "https://rotmancommerce.utoronto.ca/future-students/?p=2006" },
           { id: "team", by: "2027-03-31", t: "Form your team, or plan to go as a free agent", who: "friends", ask: "team" },
           { id: "register", by: "tba", t: "Every member registers with the same team name", who: "you", note: "Registration opens in April 2027. Last year, it closed April 27." },
           { id: "case", by: "tba", t: "Write your Round 1 case proposal (teams get about 30 days)", who: "you", note: "Last year, the case came out May 1 and proposals were due June 1." }
@@ -460,7 +463,7 @@
           { k: "ok", t: "You stay on campus", s: "Students live in Western residence, with meals and evening activities included" }
         ],
         steps: [
-          { id: "alert", by: "2026-12-04", t: "Join Ivey's email list to hear when applications open", who: "you", href: "https://www.ivey.uwo.ca/summerleadership/" },
+          { id: "alert", by: "2026-12-18", t: "Join Ivey's email list to hear when applications open", who: "you", href: "https://www.ivey.uwo.ca/summerleadership/" },
           { id: "apply", by: "tba", t: "Apply as soon as applications open", who: "you", note: "Ivey says applications open soon." }
         ],
         asks: {},
@@ -502,8 +505,8 @@
           { k: "warn", t: "You sign up yourself, online", s: "Not through school. Spots are first come, first served." }
         ],
         steps: [
-          { id: "swo", by: "2026-12-04", t: "In South Western Ontario? Register on JA's student portal", who: "you", href: "https://jaswo.org/company-program", note: "Spots are first come, first served, and no closing date is posted." },
-          { id: "alert", by: "2026-12-04", t: "Elsewhere: fill in JA Central Ontario's form to hear when 2027–28 registration opens", who: "you", href: "https://www.jacentralontario.org/company-program/notifications/" },
+          { id: "swo", by: "2026-12-18", t: "In South Western Ontario? Register on JA's student portal", who: "you", href: "https://jaswo.org/company-program", note: "Spots are first come, first served, and no closing date is posted." },
+          { id: "alert", by: "2026-12-18", t: "Elsewhere: fill in JA Central Ontario's form to hear when 2027–28 registration opens", who: "you", href: "https://www.jacentralontario.org/company-program/notifications/" },
           { id: "register", by: "tba", t: "Register online as soon as 2027–28 registration opens", who: "you", note: "JA hasn't posted 2027–28 dates yet." }
         ],
         asks: {},
@@ -651,9 +654,9 @@
           { k: "warn", t: "Under 18? A parent accepts the rules", s: "A parent or guardian has to agree to the participation rules on your behalf" }
         ],
         steps: [
-          { id: "pick", by: "2026-11-30", t: "Pick one of the five challenges and read its brief", who: "you", href: "https://innovation.nfte.com/impact-challenges/" },
-          { id: "team", by: "2026-12-02", t: "Decide: go solo or team up with friends", who: "friends", ask: "team" },
-          { id: "rules", by: "2026-12-04", t: "If you're under 18, a parent or guardian accepts the rules with you", who: "parent", ask: "rules" },
+          { id: "pick", by: "2026-12-12", t: "Pick one of the five challenges and read its brief", who: "you", href: "https://innovation.nfte.com/impact-challenges/" },
+          { id: "team", by: "2026-12-12", t: "Decide: go solo or team up with friends", who: "friends", ask: "team" },
+          { id: "rules", by: "2026-12-13", t: "If you're under 18, a parent or guardian accepts the rules with you", who: "parent", ask: "rules" },
           { id: "submit", by: "2026-12-13", t: "Submit your entry by 11:59 pm ET", who: "you", official: true }
         ],
         asks: {
@@ -732,7 +735,7 @@
           ],
           why: [
             { t: "Girls-track finalists each get a $500 stipend and a free trip to the global event", q: ["Finalist teams will receive a $500/person educational stipend", "All finalist teams in the Girls Track will receive free travel and accommodations for all team members to the global event."] },
-            { t: "30 teams earn Regional Honors, with a $250 stipend for each member", q: ["In 2027, we will select 30 teams for Regional Honors.", "a $250 educational stipend"] }
+            { t: "30 teams earn Regional Honors, with a $250 stipend for each member", q: ["In 2027, we will select 30 teams for Regional Honors", "a $250 educational stipend"] }
           ]
         },
         parent: [
@@ -800,7 +803,7 @@
           { k: "warn", t: "Finalists must go to Vermont", s: "You have to pitch in person to win a prize" }
         ],
         steps: [
-          { id: "team", by: "2026-12-11", t: "Decide: go solo or form a team", who: "friends", ask: "team" },
+          { id: "team", by: "2026-12-16", t: "Decide: go solo or form a team", who: "friends", ask: "team" },
           { id: "sponsor", by: "2026-12-18", t: "Ask a teacher or counsellor to be your adult sponsor", who: "teacher", ask: "sponsor" },
           { id: "write", by: "2027-02-05", t: "Write your proposal, or record your pitch", who: "you" },
           { id: "submit", by: "2027-02-15", t: "Every team member fills in the submission form", who: "you", official: true, href: "https://www.uvm.edu/admissions/vermont-pitch-challenge/how-compete" }
@@ -840,35 +843,33 @@
         free: false,
         cost: "Not listed on Rotman's page or its sign-up form",
         costShort: "Not listed",
-        where: "Rotman School of Management, University of Toronto. The December 3 round is also online.",
-        entry: "Register online for the December 3 round. It's the only sign-up on Rotman's page right now.",
-        window: { to: "2026-12-03", round: true },
+        where: "Online for the February 4 round, since in-person spots are full. The April 30 capstone is on campus at Rotman, University of Toronto.",
+        entry: "Register online for the February 4 round. In-person spots are full for every round.",
+        window: { to: "2027-02-04", round: true },
         boardWhat: "Online sign-up is open. No closing date is posted.",
-        next: { d: "2027-02-04", round: true, closed: false, label: "The last qualifying round is February 4, 2027. Sign-up for it isn't on Rotman's page yet", note: "Sign-up for this round isn't on Rotman's page yet." },
         can: [
           { k: "ok", t: "No experience needed", s: "A workshop teaches you the RIT trading software first" },
-          { k: "warn", t: "Online? You need Windows", s: "The trading software runs on Windows. On a Mac, you can install a free virtual lab." },
-          { k: "warn", t: "It's on a school day", s: "Rounds run on Thursdays during school hours" },
-          { k: "warn", t: "Only the top 60 go further", s: "They're invited back on April 30 to compete for cash prizes" }
+          { k: "warn", t: "Online, on a school day", s: "In-person spots are full. February 4 is a Thursday, 9:00 am to 12:00 pm ET." },
+          { k: "warn", t: "You need a Windows computer", s: "Rotman's form says the trading software must be installed on Windows" },
+          { k: "warn", t: "Only the top 60 go further", s: "They're invited back to campus on April 30 to compete for cash prizes" }
         ],
         steps: [
-          { id: "register", by: "2026-12-02", t: "Register online for the December 3 round", who: "you", href: "https://rotmancommerce.utoronto.ca/future-students/on-campus-events/market-simulation-challenge", note: "It's the only sign-up on Rotman's page right now, and no closing date is posted. The form asks for a teacher's name and email, but they don't have to do anything." },
-          { id: "software", by: "2026-12-02", t: "Install the RIT trading software on a Windows computer", who: "you", href: "https://www.rotman.utoronto.ca/faculty-and-research/education-labs/bmo-financial-group-finance-research-and-trading-lab/rit-market-simulator/rit-downloads/", note: "On a Mac, install a free virtual lab instead. Rotman's page also has a video tutorial." },
-          { id: "dec3", by: "2026-12-03", t: "Trade in the December 3 round, 9:30 am to 2:00 pm ET", who: "you", note: "The workshop starts at 10:00 am. After a one-hour break, trading starts at 12:30 pm." },
-          { id: "feb4", by: "2027-02-04", t: "Or trade in the February 4 round, 9:00 am to 12:00 pm ET", who: "you", note: "Sign-up for this round isn't on Rotman's page yet." },
-          { id: "capstone", by: "2027-04-30", t: "Rotman invites the top 60 traders back for the capstone on April 30", who: "org", note: "They compete for cash prizes. The dress code is smart casual." }
+          { id: "register", by: "2026-12-18", t: "Register online for the February 4 round", who: "you", href: "https://apply.adm.utoronto.ca/register/?id=d1b57c9d-81f3-472f-91fb-f20fe2ec45ca", note: "No closing date is posted, and in-person spots have already filled, so sign up early. The form asks for a teacher's name and email, but they don't have to do anything." },
+          { id: "software", by: "2027-01-29", t: "Install the RIT trading software on a Windows computer", who: "you", href: "https://www.rotman.utoronto.ca/faculty-and-research/education-labs/bmo-financial-group-finance-research-and-trading-lab/rit-market-simulator/rit-downloads/", note: "Rotman's page also has a video tutorial." },
+          { id: "feb4", by: "2027-02-04", t: "Trade in the February 4 round, 9:00 am to 12:00 pm ET", who: "you", note: "The workshop starts at 9:30 am, and trading starts at 11:00 am." },
+          { id: "capstone", by: "2027-04-30", t: "Rotman invites the top 60 traders back for the capstone on April 30", who: "org", note: "It's on campus, 9:30 am to 2:00 pm ET, and they compete for cash prizes. The dress code is smart casual." }
         ],
         asks: {},
         dates: [
           { d: "2026-11-12", k: "event", t: "First qualifying round. Its leaderboard is on Rotman's page." },
-          { d: "2026-12-03", k: "event", t: "Qualifying round, 9:30 am to 2:00 pm ET. Online sign-up is open." },
-          { d: "2027-02-04", k: "event", t: "Last qualifying round, 9:00 am to 12:00 pm ET. Sign-up isn't posted yet." },
-          { d: "2027-04-30", k: "event", t: "Capstone workshop and competition for the top 60 traders" }
+          { d: "2026-12-03", k: "event", t: "Second qualifying round. Its leaderboard is on Rotman's page." },
+          { d: "2027-02-04", k: "event", t: "Last qualifying round, 9:00 am to 12:00 pm ET. Online sign-up is open, and in-person spots are full." },
+          { d: "2027-04-30", k: "event", t: "Capstone on campus for the top 60 traders, 9:30 am to 2:00 pm ET" }
         ],
         about: {
           is: { t: "A workshop introduces financial markets and Rotman’s trading simulator. Then you put what you learned to work in a timed trading competition.", q: ["Students will participate in a workshop designed to introduce them to financial markets and the RIT Market Simulator platform", "then demonstrate their newly learned skills through a Market Simulation Challenge using the RIT Market Simulator"] },
           do: [
-            { t: "Qualifying rounds run on three Thursdays: November 12, December 3 (also online) and February 4", q: ["Qualifying Rounds: Thursday November 12, Thursday December 3, 2026 & Thursday, Feburary 4, 2027", "December 3, 2026 Remote Registration"] },
+            { t: "Qualifying rounds run on three Thursdays: November 12, December 3 and February 4", q: ["Qualifying Rounds: Thursday November 12, Thursday December 3, 2026 & Thursday, Feburary 4, 2027"] },
             { t: "Trade on the RIT simulator, the software behind a 50-university trading competition", q: ["The Rotman Finance Lab hosts the annual Rotman International Trading Competition (RITC), a 3-day simulated market challenge featuring 50 competing universities from around the world.", "RITC is executed though the RIT Market Simulator"] },
             { t: "The top 60 traders come back on April 30 for a capstone workshop and competition", q: ["Registration is reserved for top 60 traders from the three qualifying rounds.", "Capstone Workshop & Competition: Friday April 30, 2027"] }
           ],
@@ -878,8 +879,8 @@
           ]
         },
         parent: [
-          { t: "A school day", s: "Rounds run on Thursdays during school hours. The December 3 round is online, 9:30 am to 2:00 pm ET." },
-          { t: "Online needs a Windows computer", s: "Rotman's trading software runs on Windows. On a Mac, students can install a free virtual lab." }
+          { t: "A school-day morning", s: "The February 4 round is online on a Thursday, 9:00 am to 12:00 pm ET. In-person spots are full." },
+          { t: "It needs a Windows computer", s: "Rotman's form says the trading software must be installed on Windows." }
         ],
         src: { url: "https://rotmancommerce.utoronto.ca/future-students/on-campus-events/market-simulation-challenge", name: "rotmancommerce.utoronto.ca", kind: "organizer" }
       },
@@ -943,7 +944,7 @@
           { k: "ok", t: "Prizes", s: "Gift cards for the top 3 traders" }
         ],
         steps: [
-          { id: "list", by: "2026-11-30", t: "Join Rotman's mailing list to get your invitation", who: "you", href: "https://rotmancommerce.utoronto.ca/future-students/on-campus-events/black-student-leadership-conference/" },
+          { id: "list", by: "2026-12-18", t: "Join Rotman's mailing list to get your invitation", who: "you", href: "https://rotmancommerce.utoronto.ca/future-students/on-campus-events/black-student-leadership-conference/" },
           { id: "register", by: "tba", t: "Register when your invitation arrives", who: "you", note: "Rotman says registration opens in the fall." }
         ],
         asks: {},
@@ -978,7 +979,7 @@
         aid: "Bursaries can cover up to 95% of the program fee",
         where: "University of Waterloo campus, in person (a day program)",
         entry: "Apply online, then do a short online assessment with video or written answers",
-        window: { from: "2026-12-18", to: "2027-02-12" },
+        window: { from: "2026-12-15", to: "2027-02-12" },
         boardWhat: "Applications close",
         can: [
           { k: "warn", t: "$747 + HST", s: "Bursaries can cover up to 95%, and there's no application fee" },
@@ -986,18 +987,18 @@
           { k: "ok", t: "Three sessions", s: "July 5–16, July 19–30 or August 9–20. You say which ones you can attend." }
         ],
         steps: [
-          { id: "apply", by: "2027-01-08", t: "Fill in the application form once it opens", who: "you", href: "https://uwaterloo.ca/engineering-outreach/programs/catalyst/catalyst-summer-program" },
-          { id: "bursary", by: "2027-01-08", t: "Need help with the fee? Apply for a bursary before mid-January", who: "parent", ask: "bursary" },
+          { id: "apply", by: "2027-01-08", t: "Fill in the application form once it opens", who: "you", href: "https://uwaterloo.ca/engineering-outreach/form/catalyst-summer-program-app-2027", note: "Applications open December 15 at 9:00 am ET. After you submit, Waterloo emails you a link to the online assessment." },
+          { id: "bursary", by: "2027-01-14", t: "Need help with the fee? Apply for a bursary before it closes January 15 at 9:00 am ET", who: "parent", ask: "bursary" },
           { id: "assess", by: "2027-02-05", t: "Practise, then do the 20–30 minute online assessment", who: "you" },
           { id: "close", by: "2027-02-12", t: "Finish everything by 9:00 am ET", who: "you", official: true }
         ],
         asks: {
-          bursary: { to: "parent", title: "Ask for help with a bursary", subject: "Catalyst bursary application", hint: "Bursaries can cover up to 95% of the fee. The bursary deadline comes before the program deadline.", msg: "Hi [Mom/Dad/______],\n\nI'm applying to Catalyst – Early Entrepreneurs, a two-week summer business program at the University of Waterloo. It costs $747 plus HST, but a bursary can cover up to 95% of the fee. The bursary application closes in mid-January, before the program application does. Could you help me apply?\n\nDetails: {link}" }
+          bursary: { to: "parent", title: "Ask for help with a bursary", subject: "Catalyst bursary application", hint: "Bursaries can cover up to 95% of the fee. The bursary form is in Waterloo's registration system, and its deadline comes before the program deadline.", msg: "Hi [Mom/Dad/______],\n\nI'm applying to Catalyst – Early Entrepreneurs, a two-week summer business program at the University of Waterloo. It costs $747 plus HST, but a bursary can cover up to 95% of the fee. The bursary application closes in mid-January, before the program application does. Could you help me apply?\n\nDetails: {link}" }
         },
         dates: [
-          { d: "2026-12", show: "Mid-Dec", k: "opens", t: "Bursary applications open (exact date to come)" },
-          { d: "2026-12-18", k: "opens", t: "Applications open, 9:00 am ET" },
-          { d: "2027-01", show: "Mid-Jan", k: "deadline", t: "Bursary applications close (exact date to come)" },
+          { d: "2026-12-15", k: "opens", t: "Applications and bursary applications open, 9:00 am ET" },
+          { d: "2027-01-15", k: "deadline", t: "Bursary applications close, 9:00 am ET" },
+          { d: "2027-01", show: "End of Jan", k: "result", t: "Bursary decisions sent by the end of January" },
           { d: "2027-02-12", k: "deadline", t: "Applications and assessments close, 9:00 am ET" },
           { d: "2027-04", k: "result", t: "Acceptances sent, second full week of April" },
           { d: "2027-07-05", k: "event", t: "Session I, July 5–16" },
@@ -1016,8 +1017,8 @@
           ]
         },
         parent: [
-          { t: "$747 + HST, due on acceptance", s: "Bursaries can cover up to 95% of the fee. The bursary deadline, in mid-January, comes before the program deadline." },
-          { t: "A day program", s: "It isn't overnight. Residence packages are optional (in 2026, $1,645 to $1,870)." }
+          { t: "$747 + HST, due on acceptance", s: "Bursaries can cover up to 95% of the fee. The bursary deadline, January 15, comes before the program deadline." },
+          { t: "A day program", s: "It isn't overnight. Rooms on campus are optional: $1,692 to $1,920 for 2027, taxes included, and bursaries don't cover them." }
         ],
         src: { url: "https://uwaterloo.ca/engineering-outreach/programs/catalyst/catalyst-summer-program", name: "uwaterloo.ca", kind: "organizer" }
       },
@@ -1040,7 +1041,7 @@
           { k: "warn", t: "On your own", s: "No co-authors, and one essay per student" }
         ],
         steps: [
-          { id: "prompt", by: "2026-12-04", t: "Pick a prompt, or your own economics question", who: "you", href: "https://www.thehuea.org/competitions/hieec" },
+          { id: "prompt", by: "2026-12-14", t: "Pick a prompt, or your own economics question", who: "you", href: "https://www.thehuea.org/competitions/hieec" },
           { id: "draft", by: "2026-12-18", t: "Write a full draft of up to 1,500 words", who: "you" },
           { id: "read", by: "2026-12-18", t: "Ask a teacher to read your draft", who: "teacher", ask: "read" },
           { id: "submit", by: "2027-01-05", t: "Submit and pay by 11:59 pm ET, with no name on the PDF", who: "you", official: true }
@@ -1075,24 +1076,29 @@
         grades: [9, 10, 11, 12],
         gradeNote: "Ages 14–20 at any secondary school",
         free: false,
-        cost: "Not posted yet for Canada",
-        costShort: "Fee not posted for Canada",
+        cost: "No entry fee is listed for Canada",
+        costShort: "No fee listed for Canada",
         where: "Online at your school, then national and international rounds",
         entry: "A teacher registers as your School Coordinator. Students can't register on their own.",
-        next: { soon: true, label: "FEE says registration for Canada opens soon", note: "FEE hasn't posted Canada's dates yet." },
+        window: { to: "2027-02-08" },
+        boardWhat: "Teacher registration closes",
         can: [
           { k: "warn", t: "A teacher registers your school", s: "Students take part through a registered School Coordinator" },
-          { k: "warn", t: "Canada's dates aren't posted yet", s: "FEE lists Canada's details as coming soon" },
+          { k: "warn", t: "Teachers register by February 8", s: "Then the School Round runs February 15–26, 2027" },
           { k: "ok", t: "No economics course needed", s: "It's designed to be accessible to newcomers" }
         ],
         steps: [
-          { id: "teacher", by: "2026-12-11", t: "Ask a teacher to register as your school's coordinator", who: "teacher", ask: "coordinator" },
-          { id: "practise", by: "2027-01-29", t: "Take FEE's practice test", who: "you", href: "https://fee.org/economics-olympiad/" }
+          { id: "teacher", by: "2027-01-15", t: "Ask a teacher to register as your school's coordinator", who: "teacher", ask: "coordinator" },
+          { id: "practise", by: "2027-01-29", t: "Take FEE's practice test", who: "you", href: "https://fee.org/economics-olympiad/" },
+          { id: "register", by: "2027-02-08", t: "Your teacher registers the school on FEE's Canada form", who: "teacher", href: "https://fee.tfaforms.net/5214877", official: true },
+          { id: "school", by: "2027-02-26", t: "Write the 40-minute online test at school, between February 15 and 26", who: "you", note: "Your teacher gives you a join code right before the test starts." }
         ],
         asks: {
-          coordinator: { to: "teacher", title: "Ask a teacher to register your school", subject: "Economics Olympiad at our school", hint: "Only teachers, school officials and homeschool parents can register. It needs someone to supervise a 40-minute test.", msg: "Hi [Mr./Ms. ______],\n\nI'd like to write the Economics Olympiad this year. Students can't register themselves: a teacher registers as the school coordinator and supervises an online test at school, which takes about 40 minutes. Registration for Canada opens soon. Would you be willing to register our school?\n\nThank you,\n[Your name]\n\nDetails: {link}" }
+          coordinator: { to: "teacher", title: "Ask a teacher to register your school", subject: "Economics Olympiad at our school", hint: "Only teachers, school officials and homeschool parents can register. It needs someone to supervise a 40-minute test.", msg: "Hi [Mr./Ms. ______],\n\nI'd like to write the Economics Olympiad this year. Students can't register themselves: a teacher registers as the school coordinator and supervises an online test at school, which takes about 40 minutes. Registration for Canada closes {deadline}. Would you be willing to register our school?\n\nThank you,\n[Your name]\n\nDetails: {link}" }
         },
         dates: [
+          { d: "2027-02-08", k: "deadline", t: "Teacher registration for Canada closes" },
+          { d: "2027-02-15", k: "event", t: "School Round, February 15–26, online at school" },
           { d: "2027-08-02", k: "event", t: "International Round in Olympia, Greece, August 2–6" }
         ],
         about: {
@@ -1108,7 +1114,8 @@
           ]
         },
         parent: [
-          { t: "Run through the school", s: "A teacher or school official registers and supervises the online test." }
+          { t: "Run through the school", s: "A teacher or school official registers by February 8 and supervises the online test, which takes 40 minutes." },
+          { t: "No fee listed for Canada", s: "FEE's fee is for US-based students. None is listed for Canada." }
         ],
         src: { url: "https://fee.org/economics-olympiad/", name: "fee.org", kind: "organizer" }
       },
@@ -1208,7 +1215,7 @@
         costShort: "Free",
         where: "Online, for high schools across northeastern Ontario",
         entry: "Your teacher registers the class by emailing Cambrian. No student names are needed.",
-        next: { d: "2027-03", tba: true, label: "Round two is under way until December 11, and the next round isn't announced yet", note: "Round two runs November 2 to December 11, 2026." },
+        next: { d: "2027-03", tba: true, label: "Round two ended December 11, and the next round isn't announced yet", note: "Round two ran November 2 to December 11, 2026." },
         can: [
           { k: "warn", t: "Northeastern Ontario only", s: "For students enrolled in a business course" },
           { k: "warn", t: "Your teacher registers the class", s: "Students don't sign up on their own" },
@@ -1222,7 +1229,7 @@
         },
         dates: [
           { d: "2026-11-02", k: "event", t: "Round two started" },
-          { d: "2026-12-11", k: "event", t: "Round two ends" }
+          { d: "2026-12-11", k: "event", t: "Round two ended" }
         ],
         about: {
           is: { t: "Your class builds and manages stock portfolios on an investing simulator that follows the real market. The money is imaginary, but the markets are real.", q: ["The competition uses Personal Finance Lab, an online investment simulation platform that allows students to build and manage portfolios using actual market activity.", "While the money is imaginary, the markets are real"] },
