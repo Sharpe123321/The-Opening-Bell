@@ -1,5 +1,5 @@
 // Email signup: POST /api/subscribe with {"email": "..."}.
-// Adds the address to the Cluedrop newsletter on beehiiv. The API key never reaches the browser.
+// Adds the address to the ClueDrop newsletter on beehiiv. The API key never reaches the browser.
 // Needs two environment variables in Vercel (Project Settings > Environment Variables):
 //   BEEHIIV_API_KEY         an API key from beehiiv (Settings > Integrations > API)
 //   BEEHIIV_PUBLICATION_ID  the publication's id, like pub_xxxxxxxx-xxxx-...
