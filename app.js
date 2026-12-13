@@ -35,7 +35,7 @@
   const ASK_TO = { teacher: "A teacher", parent: "A parent or other adult", friends: "Your friends", counsellor: "Your counsellor" };
   const WHO = { teacher: "A teacher does this", advisor: "Your advisor does this", parent: "A parent or adult does this", friends: "Your team does this", school: "Your school does this", org: "The organizer does this" };
   const MARK = { ok: "✓", warn: "!", no: "✕" };
-  const COMPETITIONS = ["pitch", "deca", "case", "invest", "math", "plan", "money", "econ", "essay"], PROGRAMS = ["summer", "venture", "fund", "showcase", "conf"];
+  const COMPETITIONS = ["pitch", "deca", "case", "invest", "math", "plan", "money", "econ", "essay", "data", "innov", "contest"], PROGRAMS = ["summer", "venture", "fund", "showcase", "conf"];
   const FILTERS = [["all", "All"], ["comp", "Competitions"], ["prog", "Programs"], ["free", "Free"], ["saved", "Saved"]];
 
   const I = {
