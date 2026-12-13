@@ -400,7 +400,9 @@
     return hero + '<div class="below"><div class="drift" aria-hidden="true"><div class="drift-sky"></div></div>' + discover + '<div class="clear"><div class="wrap">' + notifyHtml() + aboutHtml() + "</div></div></div>";
   }
   /* Email signup. The address goes to our newsletter service (beehiiv) through /api/subscribe and nowhere else. */
+  let signupReady = null; /* null until /api/subscribe answers; false hides the signup */
   function notifyHtml() {
+    if (signupReady === false) return "";
     return '<section class="notify" aria-labelledby="notifyH"><h2 class="h2" id="notifyH">Never miss an opportunity</h2>' +
       '<p class="notify-sub">Get an email when a new competition or program goes live, or when a deadline is close.</p>' +
       '<form class="notify-form" data-notify novalidate><label class="notify-lbl" for="nEmail">Email address</label>' +
@@ -648,6 +650,9 @@
     e.preventDefault();
     const d = $("#discover"); if (d) d.scrollIntoView({ behavior: lessMotion.matches ? "auto" : "smooth" });
   });
+  /* Ask once whether signups are set up. Until they are, the signup section stays off the page. */
+  fetch("/api/subscribe").then(r => r.json()).then(j => { signupReady = !!j.ready; }).catch(() => { signupReady = false; })
+    .then(() => { if (!signupReady) document.querySelectorAll(".notify").forEach(n => n.remove()); });
   function subscribe(form) {
     const input = form.querySelector("input"), btn = form.querySelector("button"), msg = form.querySelector(".notify-msg");
     const email = input.value.trim();

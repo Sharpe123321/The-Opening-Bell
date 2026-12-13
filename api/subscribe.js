@@ -27,7 +27,9 @@ function readBody(req) {
 }
 
 module.exports = async (req, res) => {
-  if (req.method !== "POST") { res.setHeader("Allow", "POST"); return send(res, 405, { error: "Use POST." }); }
+  // GET tells the page whether signups are set up, so it can hide the form until they are.
+  if (req.method === "GET") return send(res, 200, { ready: !!(process.env.BEEHIIV_API_KEY && process.env.BEEHIIV_PUBLICATION_ID) });
+  if (req.method !== "POST") { res.setHeader("Allow", "GET, POST"); return send(res, 405, { error: "Use POST." }); }
 
   let body;
   try { body = await readBody(req); } catch (e) { return send(res, 400, { error: "Couldn’t read that. Try again." }); }
