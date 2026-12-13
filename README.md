@@ -12,7 +12,7 @@ Find business competitions and programs for Ontario high school students, with e
 - `lib/core.js`: shared logic for dates, statuses, team-size wording, message tokens and calendar files.
 - `vercel.json`: sends page links like `/l/shad` and `/season` to the page. Old `/calendar` and `/trail` links open Saved.
 - `api/calendar.js`: the calendar feed (`/api/calendar?l=shad,diamond`). Calendar apps subscribe to it, so date changes reach everyone's calendar. The link holds only listing ids.
-- `api/subscribe.js`: the email signup. It adds the address to the ClueDrop newsletter on beehiiv. Set `BEEHIIV_API_KEY` and `BEEHIIV_PUBLICATION_ID` in Vercel's environment variables; until both are set, the form says signups aren't open yet.
+- Email signup: beehiiv's embedded form ("ClueDrop website signup") in a frame below Discover. Its look is edited in beehiiv's form builder, and changes show once they're published there.
 - `scripts/`: the checks and a local preview server (`node scripts/dev-server.js`, then open http://localhost:4173).
 
 ## Design rules
@@ -28,7 +28,7 @@ The first screen is a Toronto skyline drawn in code (`lib/skyline.js`): daytime 
 
 ## Privacy
 
-The site collects nothing unless a visitor subscribes. Then only their email address is sent, to beehiiv, to send ClueDrop updates. The selected grade and view are stored in the visitor's own browser, and "Add to calendar" builds an `.ics` file on the device.
+The site collects nothing. The email signup is beehiiv's own form: an address typed into it goes straight to beehiiv, only to send ClueDrop updates. The selected grade and view are stored in the visitor's own browser, and "Add to calendar" builds an `.ics` file on the device.
 
 ## Deploying
 

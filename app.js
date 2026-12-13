@@ -399,21 +399,20 @@
      * The sky clears for the reading at the end. */
     return hero + '<div class="below"><div class="drift" aria-hidden="true"><div class="drift-sky"></div></div>' + discover + '<div class="clear"><div class="wrap">' + notifyHtml() + aboutHtml() + "</div></div></div>";
   }
-  /* Email signup. The address goes to our newsletter service (beehiiv) through /api/subscribe and nowhere else. */
-  let signupReady = null; /* null until /api/subscribe answers; false hides the signup */
+  /* Email signup. beehiiv's own form, in a frame. The address goes straight to beehiiv, never to us.
+   * beehiiv's embed script (in index.html) sizes the frame to fit the form. */
+  const SIGNUP_FORM = "https://subscribe-forms.beehiiv.com/b855dc89-a6f6-48c9-a220-63c7d2143b83";
   function notifyHtml() {
-    if (signupReady === false) return "";
     return '<section class="notify" aria-labelledby="notifyH"><h2 class="h2" id="notifyH">Never miss an opportunity</h2>' +
       '<p class="notify-sub">Get an email when a new competition or program goes live, or when a deadline is close.</p>' +
-      '<form class="notify-form" data-notify novalidate><label class="notify-lbl" for="nEmail">Email address</label>' +
-      '<div class="notify-row"><input id="nEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>' +
-      '<button type="submit" class="btn">Subscribe</button></div>' +
-      '<p class="notify-msg" role="status" aria-live="polite">Only student opportunities. Unsubscribe whenever you like.</p></form></section>';
+      '<p class="notify-lbl">Email address</p>' +
+      '<div class="notify-embed"><iframe src="' + SIGNUP_FORM + '" class="beehiiv-embed" title="Subscribe to ClueDrop by email" frameborder="0" scrolling="no" loading="lazy"></iframe></div>' +
+      '<p class="notify-msg">Only student opportunities. Unsubscribe whenever you like.</p></section>';
   }
   function aboutHtml() {
     return '<div class="about">' +
       '<section aria-labelledby="checkH"><h2 class="h2" id="checkH">How we check facts</h2><p>Every fact here is quoted from the organizer’s own page. Each activity’s page ends with the exact sentences and where they came from.</p><p>A script re-reads those pages to catch changes. Every date is the organizer’s own. When they haven’t posted one, we say so instead of guessing. “By” dates on steps are our advice.</p></section>' +
-      '<section aria-labelledby="privH"><h2 class="h2" id="privH">Your privacy</h2><p>No accounts and no tracking cookies. Your grade, your saves and your ticks are kept only in your own browser.</p><p>If you subscribe, your email address is kept by our newsletter service, beehiiv, and used only to send you ClueDrop updates. Every email has an unsubscribe link.</p><p>Messages and calendar files are made on your device. Nothing about you is sent to us.</p></section>' +
+      '<section aria-labelledby="privH"><h2 class="h2" id="privH">Your privacy</h2><p>No accounts and no tracking cookies. Your grade, your saves and your ticks are kept only in your own browser.</p><p>The email signup is a form from our newsletter service, beehiiv. If you subscribe, your address goes straight to beehiiv and is used only to send you ClueDrop updates. Every email has an unsubscribe link.</p><p>Messages and calendar files are made on your device. Nothing about you is sent to us.</p></section>' +
       '<p class="fine">Grades mean your grade in the ' + esc(D.SEASON) + " school year. For next year’s rounds, we list the grades that will still be eligible when they open. Always confirm details with the organizer before you apply. ClueDrop is independent and isn’t affiliated with any organizer listed. Last checked " + esc(C.fmt(D.CHECKED)) + ".</p></div>";
   }
 
@@ -645,30 +644,11 @@
     drawDrift(false);
   });
   document.addEventListener("submit", e => {
-    if (e.target.matches("[data-notify]")) { e.preventDefault(); subscribe(e.target); return; }
     if (!e.target.matches("[data-search]")) return;
     e.preventDefault();
     const d = $("#discover"); if (d) d.scrollIntoView({ behavior: lessMotion.matches ? "auto" : "smooth" });
   });
   /* Ask once whether signups are set up. Until they are, the signup section stays off the page. */
-  fetch("/api/subscribe").then(r => r.json()).then(j => { signupReady = !!j.ready; }).catch(() => { signupReady = false; })
-    .then(() => { if (!signupReady) document.querySelectorAll(".notify").forEach(n => n.remove()); });
-  function subscribe(form) {
-    const input = form.querySelector("input"), btn = form.querySelector("button"), msg = form.querySelector(".notify-msg");
-    const email = input.value.trim();
-    const say = (text, bad) => { msg.textContent = text; msg.classList.toggle("bad", !!bad); input.setAttribute("aria-invalid", bad === "field" ? "true" : "false"); };
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say("Enter an email address like you@example.com.", "field"); input.focus(); return; }
-    btn.disabled = true; btn.textContent = "Subscribing…";
-    fetch("/api/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email }) })
-      .then(r => r.json().catch(() => ({})).then(j => ({ ok: r.ok, j })))
-      .then(({ ok, j }) => {
-        if (!ok) throw new Error(j.error || "");
-        form.classList.add("done"); input.value = "";
-        say("You’re in. Check your inbox to confirm your email.");
-        btn.textContent = "Subscribed";
-      })
-      .catch(err => { say(err.message || "Couldn’t subscribe right now. Try again in a minute.", true); btn.disabled = false; btn.textContent = "Subscribe"; });
-  }
   document.addEventListener("click", e => {
     let t, ctx;
     if (e.target.closest("[data-close]") || e.target.id === "scrim") { closeSheet(); return; }
