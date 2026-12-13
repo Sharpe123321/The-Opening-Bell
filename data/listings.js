@@ -28,19 +28,21 @@
   else root.OB_DATA = data;
 })(typeof self !== "undefined" ? self : this, function () {
   return {
-    CHECKED: "2026-12-12",
+    CHECKED: "2026-12-13",
     SEASON: "2026–27",
     TYPES: [
       ["pitch", "Pitch & startup"], ["deca", "DECA"], ["case", "Case competitions"],
       ["invest", "Investing"], ["math", "Math contest"], ["summer", "Programs"], ["venture", "Company program"],
       ["plan", "Business plans"], ["money", "Financial literacy"], ["econ", "Economics"], ["essay", "Essays"],
-      ["fund", "Start-up funding"], ["showcase", "Showcases"], ["conf", "Conferences"]
+      ["fund", "Start-up funding"], ["showcase", "Showcases"], ["conf", "Conferences"],
+      ["data", "Data science"], ["innov", "Innovation challenges"], ["contest", "Business contests"]
     ],
     TYPE_LABEL: {
       pitch: "Pitch & startup competition", deca: "Business competition circuit", "case": "Case competition",
       invest: "Investing competition", math: "Math contest", summer: "Summer program", venture: "Company program",
       plan: "Business plan competition", money: "Financial literacy contest", econ: "Economics contest", essay: "Essay contest",
-      fund: "Start-up funding program", showcase: "Entrepreneurship showcase", conf: "One-day conference"
+      fund: "Start-up funding program", showcase: "Entrepreneurship showcase", conf: "One-day conference",
+      data: "Data science competition", innov: "Youth innovation challenge", contest: "Business contest"
     },
     LISTINGS: [
       {
@@ -1246,6 +1248,276 @@
           { t: "Free, run through the class", s: "The teacher registers the class. No student names or personal information are needed." }
         ],
         src: { url: "https://www.educationnewscanada.com/article/organization/24240/1225265/Cambrian-College-brings-back-High-School-Stock-Market-Challenge.htm", name: "educationnewscanada.com", kind: "third" }
+      },
+      {
+        id: "whdata", tk: "WDSC", short: "Wharton Data", name: "Wharton High School Data Science Competition 2027", org: "Wharton Sports Analytics and Business Initiative, University of Pennsylvania", type: "data",
+        what: "Analyze simulated football data and predict player performance, with a team from your school",
+        grades: [9, 10, 11, 12],
+        gradeNote: "High school students anywhere in the world, aged 14–18. Your team leader must be 16 or older.",
+        free: true,
+        cost: "Free. There's no registration fee.",
+        costShort: "Free",
+        where: "Online, open worldwide",
+        team: { min: 3, max: 5, extra: "all from the same school, plus an advisor who works at your school" },
+        window: { from: "2026-12-01", to: "2027-01-26" },
+        boardWhat: "Advisors register teams",
+        can: [
+          { k: "ok", t: "Free, and no experience needed", s: "Wharton suggests you've completed Algebra 1" },
+          { k: "warn", t: "Your whole team must be from one school", s: "Plus an advisor who works at your school" },
+          { k: "warn", t: "Only your advisor can register you", s: "Students aren't allowed to register themselves or their team" },
+          { k: "warn", t: "Someone must be 16 or older", s: "Your Student Team Leader has to be at least 16" }
+        ],
+        steps: [
+          { id: "team", by: "2026-12-18", t: "Form a team from your school, and pick a team leader who's 16 or older", who: "friends", ask: "team" },
+          { id: "advisor", by: "2026-12-18", t: "Ask a teacher to be your advisor", who: "teacher", ask: "advisor" },
+          { id: "register", by: "2027-01-26", t: "Your advisor registers the team, and your team leader accepts the invitation, by 9:00 am ET", who: "advisor", official: true, href: "https://wsb.wharton.upenn.edu/wharton-data-competition/registration/" },
+          { id: "phase1", by: "2027-03-01", t: "Submit your Phase 1 analysis and predictions by 9:00 am ET", who: "you", official: true }
+        ],
+        asks: {
+          team: { to: "friends", title: "Invite classmates to your team", hint: "Teammates must go to your school. One of you has to be 16 or older to be the team leader.", msg: "Want to do the Wharton High School Data Science Competition with me? It's free and online: teams get simulated American football data, make rankings and predict how players will do. No data science experience needed. Teams need {team}, all from our school, plus a teacher as advisor. Registration closes {deadline}.\n\nDetails: {link}" },
+          advisor: { to: "teacher", title: "Ask a teacher to be your advisor", subject: "Advisor for the Wharton High School Data Science Competition", hint: "Students aren't allowed to register themselves, so your advisor registers the team. The advisor has to work at your school. Wharton estimates about 2 hours a week for advisors.", msg: "Hi [Mr./Ms. ______],\n\nWould you be our team's advisor for the Wharton High School Data Science Competition? It's a free online competition from the Wharton School: teams of students from the same school analyze simulated American football data and predict player performance. Every team needs an advisor who works at our school, and only the advisor can register the team. Wharton estimates about 2 hours a week for advisors. Registration closes at 9:00 am ET on {deadline}.\n\nOur team: [names]\nStudent Team Leader (16 or older): [name]\n\nThank you,\n[Your name]\n\nDetails: {link}" }
+        },
+        dates: [
+          { d: "2027-01-13", k: "event", t: "Informational webinar on registering your team" },
+          { d: "2027-01-26", k: "deadline", t: "Registration closes, 9:00 am ET" },
+          { d: "2027-02-01", k: "event", t: "Prompt and data released to all teams, 9:00 am ET" },
+          { d: "2027-02-18", k: "event", t: "Q&A webinar on the prompt" },
+          { d: "2027-03-01", k: "deadline", t: "Phase 1 analysis and predictions due, 9:00 am ET" },
+          { d: "2027-03-22", k: "deadline", t: "Semifinalists' slide presentations due, 9:00 am ET" },
+          { d: "2027-04-14", k: "event", t: "Top 5 teams present live in the virtual finals" }
+        ],
+        about: {
+          is: { t: "Teams of high school students use simulated American football data to make rankings and predict how players will perform. It's free and open worldwide.", q: ["Using simulated American football data, teams of high school students will create rankings, predict player outcomes, and explore football performance stats.", "This competition is open to high school students worldwide.", "There is no cost to participate."] },
+          do: [
+            { t: "Phase 1: submit your team's analysis and predictions", q: ["Teams submit initial analysis and predictions."] },
+            { t: "Semifinalists explain their approach in a slide presentation", q: ["Semifinalist teams deliver a slide-based explanation of their approach."] },
+            { t: "The top 5 teams present their findings live in the virtual finals", q: ["Top 5 teams present their findings live.", "April 14, 2027 Virtual Finals Competition"] }
+          ],
+          why: [
+            { t: "Build data analysis and prediction skills, with videos and resources from Wharton along the way", q: ["develop your data analysis and prediction skills through the lens of sports", "we will share videos and other educational resources to help you with this part of the competition"] },
+            { t: "The best teams are recognized on the Wharton initiative's website", q: ["teams that perform the best will be recognized on the Wharton Sports Analytics and Business Initiative’s website"] }
+          ]
+        },
+        parent: [
+          { t: "Free", s: "There's no registration fee." },
+          { t: "A few hours a week", s: "Wharton estimates about 4–6 hours a week for students during Phase 1, the busiest part." },
+          { t: "Online, through school", s: "Everything happens online, including the finals. A staff member at their school is the team's advisor." }
+        ],
+        src: { url: "https://wsb.wharton.upenn.edu/wharton-data-competition/", name: "wsb.wharton.upenn.edu", kind: "organizer" }
+      },
+      {
+        id: "ingenious", tk: "INGN", short: "Ingenious+", name: "Ingenious+ Youth Innovation Challenge 2026–27", org: "Rideau Hall Foundation", type: "innov",
+        what: "Awards of $1,000 to $10,000 for a project you've already started that makes a difference",
+        grades: [9, 10, 11, 12],
+        gradeNote: "Ages 14–18 on November 18, 2026. Canadian citizens and permanent residents.",
+        free: false,
+        cost: "No entry fee is listed",
+        costShort: "No entry fee listed",
+        where: "Online application. Winners are celebrated at in-person events.",
+        team: { min: 1, max: 4, extra: "with one of you applying as the primary contact" },
+        window: { from: "2026-11-17", to: "2027-01-13" },
+        boardWhat: "Applications due",
+        can: [
+          { k: "warn", t: "Your project must already be in action", s: "It has to be past the idea stage, but it doesn't need to be finished or a business" },
+          { k: "warn", t: "Get a portal account first", s: "Accounts are made on business days, 9 am to 5 pm ET. None are made December 24 to January 4." },
+          { k: "ok", t: "Five categories", s: "Technology & Entrepreneurship is one. Climate, health, equity and community projects count too." },
+          { k: "warn", t: "A parent signs if you're under 18", s: "Everyone on the team signs a release form, and a parent or guardian signs too for anyone under the age of majority" }
+        ],
+        steps: [
+          { id: "check", by: "2026-12-15", t: "Check that your project is past the idea stage and already in action", who: "you", href: "https://ingeniousplus.ca/rules-and-regulations/" },
+          { id: "team", by: "2026-12-18", t: "Working with others? Agree on who applies as your team's primary contact", who: "friends", ask: "team" },
+          { id: "account", by: "2026-12-18", t: "Request your account on the application portal", who: "you", href: "https://rideauhallfoundation.my.site.com/RHFFundingOpportunities/s/ingenious-home-page?language=en_US", note: "Accounts are made on business days, 9 am to 5 pm ET, and not at all from December 24 to January 4." },
+          { id: "draft", by: "2027-01-06", t: "Write your answers, or record your video", who: "you", href: "https://ingeniousplus.ca/application-resources/" },
+          { id: "apply", by: "2027-01-13", t: "Submit your application by noon ET", who: "you", official: true, note: "One line of the rules says January 19 for the whole entry, but the rest of the rules say applications are due January 13. Go by January 13." },
+          { id: "release", by: "2027-01-13", t: "Everyone on the team signs the Declaration and Release Form, with a parent if you're under 18", who: "parent", ask: "release", note: "The rules give January 19 at noon ET for signed forms, but also say an entry isn't complete without one. Send it with your application." }
+        ],
+        asks: {
+          team: { to: "friends", title: "Ask your project team to apply with you", hint: "Only the primary contact fills in the application, but every team member signs their own release form.", msg: "Want to apply to Ingenious+ for our project? It's the Rideau Hall Foundation's youth innovation challenge: up to 350 young innovators get $1,000 and mentorship, and there are bigger regional and national awards. Teams can be {team}. One of us applies as the primary contact, and each of us signs a release form. Applications close {deadline}.\n\nDetails: {link}" },
+          release: { to: "parent", title: "Ask a parent to sign your release form", subject: "Can you sign my Ingenious+ release form?", hint: "Entrants under the age of majority need a parent or legal guardian to sign the Declaration and Release Form too.", msg: "Hi [Mom/Dad/______],\n\nI'm applying to Ingenious+, the Rideau Hall Foundation's youth innovation challenge, with [project name]. Up to 350 young innovators get $1,000 and mentorship. Because I'm under 18, a parent or legal guardian has to sign my Declaration and Release Form too, once my application is done. Could we read it together? Applications close {deadline}, so I'd like to send the signed form with mine.\n\nDetails: {link}" }
+        },
+        dates: [
+          { d: "2027-01-13", k: "deadline", t: "Applications due, noon ET" },
+          { d: "2027-01-19", k: "deadline", t: "Signed Declaration and Release Forms due, noon ET" },
+          { d: "2027-03-11", k: "result", t: "$1,000 Emerging Young Innovator Awards decided by this date" },
+          { d: "2027-04-09", k: "result", t: "Regional ($3,000) and National ($10,000) awards decided by this date" },
+          { d: "2027-04", k: "event", t: "Regional celebrations, between April and May" },
+          { d: "2027-05", k: "event", t: "National celebration during Canadian Innovation Week, mid to late May" }
+        ],
+        about: {
+          is: { t: "The Rideau Hall Foundation's youth innovation challenge gives awards to young people in Canada with projects that make a difference in their community or beyond.", q: ["Canada's Youth Innovation Challenge", "If you’re 14–18 and working on an idea or project that could make a difference in your community or beyond, Ingenious+ is for you!"] },
+          do: [
+            { t: "Explain your idea, the problem it solves and the difference it makes", q: ["Complete the application to explain your idea, the problem you're solving and how your project makes a difference."] },
+            { t: "Apply in writing, on video, or both. It usually takes 30 to 45 minutes.", q: ["Applications usually take between 30 and 45 minutes.", "You can submit your project description in writing, in video, or both."] },
+            { t: "Enter one of five categories, including Technology & Entrepreneurship", q: ["Ingenious+ welcomes projects in five categories.", "Use creativity, business, or technology to solve real-world problems."] }
+          ],
+          why: [
+            { t: "Up to 350 young innovators get $1,000, mentorship and a regional award ceremony", q: ["Up to 350 young innovators will each receive $1,000, mentorship and learning opportunities, and be celebrated at a regional award ceremony."] },
+            { t: "Up to 13 regional winners get $3,000, and one national winner per category gets $10,000", q: ["Up to 13 young innovators (one per province or territory) will receive $3,000, mentorship and learning opportunities", "One winner in each of the five categories will receive $10,000, mentorship and learning opportunities"] }
+          ]
+        },
+        parent: [
+          { t: "A parent signs a release form", s: "Entrants under the age of majority need a parent or legal guardian to sign the Declaration and Release Form." },
+          { t: "Award money goes to the project", s: "Winners must use the money to develop or carry out their project, and fill in the foundation's surveys." },
+          { t: "Travel to celebrations is covered", s: "The foundation covers travel and one hotel night up to $3,000 for a winner and $3,000 for a parent. For a team, that's the primary contact only." }
+        ],
+        src: { url: "https://ingeniousplus.ca/", name: "ingeniousplus.ca", kind: "organizer" }
+      },
+      {
+        id: "obea", tk: "OBEA", short: "OBEA Contests", name: "OBEA Business Contests 2026–27", org: "Ontario Business Educators' Association (OBEA)", type: "contest",
+        what: "Ontario business-class contests: business plans, websites, a poster, a promo video and accounting",
+        grades: [9, 10, 11, 12],
+        gradeNote: "Ontario students taking business courses. Each contest sets its own grades.",
+        free: false,
+        cost: "No entry fee is listed. The teacher who sponsors you must be a paid OBEA member.",
+        costShort: "No entry fee listed",
+        where: "At your school. Your teacher sends your entry to OBEA.",
+        entry: "Depends on the contest. Most let you enter alone or with a partner, and your teacher submits the entry.",
+        window: { to: "2027-05-21" },
+        boardWhat: "Teachers send entries",
+        can: [
+          { k: "warn", t: "You need a teacher who's an OBEA member", s: "Entries from schools with no OBEA member on staff are disqualified" },
+          { k: "ok", t: "Eight contests to pick from", s: "Grade 9 and 10 business, entrepreneurship, a poster, social media marketing, junior and senior websites, and accounting" },
+          { k: "warn", t: "Five entries per school in several contests", s: "Your teacher may pick the school's best entries" },
+          { k: "warn", t: "Some contest sheets still show 2026 dates", s: "OBEA's 2026–27 timeline gives May 21, 2027 for entries, so go by that" }
+        ],
+        steps: [
+          { id: "sponsor", by: "2026-12-18", t: "Ask a business teacher if they're an OBEA member and will sponsor you", who: "teacher", ask: "sponsor" },
+          { id: "pick", by: "2027-01-15", t: "Pick your contest and read its rules", who: "you", href: "https://obea.ca/contests-1" },
+          { id: "work", by: "2027-05-07", t: "Finish your entry and fill in OBEA's Student Identification Form", who: "you" },
+          { id: "submit", by: "2027-05-21", t: "Your teacher sends your entry to the Contest Chair", who: "teacher", official: true },
+          { id: "acct", by: "2027-05-25", t: "Accounting contest only: your teacher registers you online", who: "teacher", official: true }
+        ],
+        asks: {
+          sponsor: { to: "teacher", title: "Ask a business teacher to sponsor you", subject: "Sponsoring my OBEA contest entry", hint: "Only a teacher who's a current OBEA member can sponsor entries, and teachers send the entries to OBEA.", msg: "Hi [Mr./Ms. ______],\n\nI'd like to enter one of the OBEA business contests this year: [the Entrepreneurship business plan / the Grade 9 or 10 contest / the poster, social media or website contest]. Each entry has to be sponsored by a teacher who's a current OBEA member, who sends it to the Contest Chair. Are you an OBEA member, and would you sponsor me? Entries are due {deadline}.\n\nThank you,\n[Your name]\n\nDetails: {link}" }
+        },
+        dates: [
+          { d: "2027-05-01", k: "opens", t: "Accounting contest: online registration opens" },
+          { d: "2027-05-21", k: "deadline", t: "Entries due to the Contest Chair (every contest except Accounting)" },
+          { d: "2027-05-25", k: "deadline", t: "Accounting contest: online registration closes" },
+          { d: "2027-05-26", k: "event", t: "Accounting contest for Grades 11 and 12" },
+          { d: "2027-06-04", k: "result", t: "Results" }
+        ],
+        about: {
+          is: { t: "Contests from Ontario's business teachers' association for students in business classes. A teacher who's an OBEA member sponsors your entry and sends it in.", q: ["The Ontario Business Educators’ Association was established in 1895 with a mission to contribute to the professional growth of business educators", "A teacher at your school must be a current OBEA member for students to participate.", "Teachers should submit entries for ongoing Contests directly to the Contest Chair."] },
+          do: [
+            { t: "Entrepreneurship students write a business plan for a small business they could run themselves", q: ["The BUSINESS PLAN COMPETITION will be based upon an evaluation of a formal, written business plan to be submitted by the student.", "it should be a self run business that they are starting in their parents’ basement or garage"] },
+            { t: "Grade 9 and 10 students plan a business of their own and record a pitch", q: ["You’re opening up the new food/drink storefront of your dreams!", "This contest challenges you to develop a comprehensive business plan for your dream venture.", "Record a professional video of yourself delivering your pitch presentation."] },
+            { t: "Or build a website, design a poster, make a 30–45 second promo video, or write the accounting contest", q: ["Students must design and create an E-commerce Website for a fictional business.", "The submission must provide a suitable theme and slogan in order to promote Business Studies and its relevance to a student’s future.", "Create a 30-45 second trailer/promotional video to encourage students to take Business courses in secondary school.", "Accounting Grades 11 and 12"] }
+          ],
+          why: [
+            { t: "The Entrepreneurship contest can count toward a Specialist High Skills Major (SHSM)", q: ["Participation in the Entrepreneurship Contest can be used as a Specialized Business Certification or Experiential Learning Component in the completion of the SHSM program."] },
+            { t: "The winning poster can become the cover of OBEA's Spring Conference brochure", q: ["The selected winner’s poster can then be edited for use as the cover page for the Spring Conference brochure and for the Contest Handbook."] }
+          ]
+        },
+        parent: [
+          { t: "Through school", s: "A business teacher who's an OBEA member sponsors the entry and sends it in." },
+          { t: "No entry fee listed", s: "OBEA doesn't list a fee for students. The sponsoring teacher has to be a paid OBEA member." }
+        ],
+        src: { url: "https://obea.ca/contests-1", name: "obea.ca", kind: "organizer" }
+      },
+      {
+        id: "ripyl", tk: "RIPL", short: "Co-op Challenge", name: "Ontario Co-op Challenge 2026–27", org: "Ripyl", type: "pitch",
+        what: "Pitch an idea for a co-operative business that would improve your community, in a short video",
+        grades: [9, 10, 11, 12],
+        gradeNote: "Ontario high school students. Grades 9–10 enter the junior edition and Grades 11–12 the senior.",
+        free: true,
+        cost: "Free for schools",
+        costShort: "Free",
+        where: "In class at your school. Pitches are sent in as videos.",
+        team: { min: 3, max: 5 },
+        window: { from: "2026-10-19", to: "2027-01-11" },
+        boardWhat: "Teachers upload pitch videos",
+        can: [
+          { k: "ok", t: "Free for schools", s: "Your teacher registers and gets the challenge materials" },
+          { k: "warn", t: "A teacher has to run it", s: "Only teachers register teams and upload pitches. Students don't get logins." },
+          { k: "warn", t: "Closes at 5 pm, January 11", s: "Ripyl doesn't say which time zone, so upload a day early" },
+          { k: "warn", t: "Full prizes need 20 entries", s: "Ripyl's terms say the full prize pool applies only if at least 20 valid entries come in" }
+        ],
+        steps: [
+          { id: "team", by: "2026-12-15", t: "Form your team", who: "friends", ask: "team" },
+          { id: "teacher", by: "2026-12-17", t: "Ask a business teacher to register your team", who: "teacher", ask: "teacher" },
+          { id: "pitch", by: "2027-01-08", t: "Record your 2–5 minute video pitch", who: "you" },
+          { id: "submit", by: "2027-01-11", t: "Your teacher uploads your video by 5 pm", who: "teacher", official: true }
+        ],
+        asks: {
+          team: { to: "friends", title: "Invite friends to your team", hint: "A teacher registers your team and uploads your pitch, so pick teammates who can work with the same teacher.", msg: "Want to do Ripyl's Ontario Co-op Challenge with me? It's free. We'd find something in our community that could work better, come up with a solution that could run as a co-op, and pitch it in a short video. Teams are {team}. A teacher registers us and uploads our video, and submissions close {deadline}.\n\nDetails: {link}" },
+          teacher: { to: "teacher", title: "Ask a teacher to register your team", subject: "Would you register us for Ripyl's Ontario Co-op Challenge?", hint: "Only a teacher can register a team and upload its pitch video. Ripyl gives teachers slides, teacher notes and judging criteria.", msg: "Hi [Mr./Ms. ______],\n\nWould you register our team for Ripyl's Ontario Co-op Challenge? It's free for schools: teams find something in their community that could work better and pitch a solution that could be designed as a co-op. The teacher registers through Ripyl's link, gets the slides and teacher notes, and uploads each team's 2–5 minute video pitch, because students don't have logins. Submissions close at 5 pm on {deadline}.\n\nOur team: [names]\n\nThank you,\n[Your name]\n\nDetails: {link}" }
+        },
+        dates: [
+          { d: "2027-01-11", k: "deadline", t: "Submissions close, 5 pm (no time zone given)" }
+        ],
+        about: {
+          is: { t: "Ontario high school teams find something in their community that could work better, and pitch a solution that could run as a co-op.", q: ["Ontario - Co-op Challenge", "Your challenge is to find something that could work better in yours and come up with a solution.", "come up with the best possible solution that could be designed as a co-op model"] },
+          do: [
+            { t: "Work on it in class, or as a team on your own, with Ripyl's slides and teacher notes", q: ["you could either run this in class, or teams can work independently", "Ready-to-use presentation slides", "Teacher notes with guidance"] },
+            { t: "Record a 2–5 minute video pitch, which your teacher uploads for judging", q: ["Submissions are recorded videos (2-5 minutes long).", "A recorded video of each team’s pitch is uploaded by their teacher for judging."] },
+            { t: "An external panel judges the pitches", q: ["An external panel will judge submissions."] }
+          ],
+          why: [
+            { t: "Free for schools, and built to feel like real entrepreneurship", q: ["Participation is completely free for schools.", "Ripyl challenges help students experience what it’s like to think and act like entrepreneurs"] },
+            { t: "First place wins $500, plus $250 for the team's teacher. Second wins $100 and third $50.", q: ["1st prize - $500 + $250 1st teacher", "2nd prize - $100", "3rd prize - $50"] }
+          ]
+        },
+        parent: [
+          { t: "Free", s: "Participation is free for schools." },
+          { t: "Run by a teacher", s: "A teacher registers the team and uploads its video pitch. Students don't get their own logins." }
+        ],
+        src: { url: "https://www.ripyl.net/competition-ca-co-op", name: "ripyl.net", kind: "organizer" }
+      },
+      {
+        id: "launchx", tk: "LNCH", short: "LaunchX", name: "LaunchX Online Entrepreneurship 2027", org: "LaunchX", type: "summer",
+        what: "A five-week online summer program where your team starts a real company",
+        grades: [9, 10, 11, 12],
+        gradeNote: "High school students aged 14–18, anywhere in the world",
+        free: false,
+        cost: "US$7,495 tuition, plus an application fee of US$75 by January 21 (US$100 after). Financial awards and fee waivers are available.",
+        costShort: "US$7,495 · financial awards available",
+        aid: "LaunchX offers financial awards, including to students outside the U.S. Apply by March 4 to be considered.",
+        where: "Online, from anywhere",
+        entry: "Apply on your own. LaunchX places you on a team with students from around the world.",
+        window: { from: "2026-10-01", to: "2027-03-31" },
+        boardWhat: "Final application deadline",
+        can: [
+          { k: "warn", t: "It costs US$7,495", s: "Financial awards are available, including for students outside the U.S." },
+          { k: "warn", t: "Selective", s: "LaunchX says its acceptance rate has been about 10% to 30% since 2013" },
+          { k: "warn", t: "Full time for five weeks", s: "Online from July 5 to August 6" },
+          { k: "ok", t: "Apply early to pay less", s: "The fee is US$75 by January 21 and US$100 after" }
+        ],
+        steps: [
+          { id: "parent", by: "2026-12-18", t: "Talk with a parent about the cost and the five weeks", who: "parent", ask: "parent" },
+          { id: "transcript", by: "2027-01-08", t: "Get your most recent transcript. An unofficial one is fine.", who: "school" },
+          { id: "early", by: "2027-01-21", t: "Apply by the early deadline, when the fee is US$75", who: "you", official: true, href: "https://www.launchx.com/admissions/how-to-apply", note: "Need help paying? Mark your interest in a fee waiver and financial awards in the General section of the application." },
+          { id: "aid", by: "2027-03-04", t: "Want a financial award? Apply by this date to be considered", who: "you", official: true },
+          { id: "final", by: "2027-03-31", t: "Final deadline to apply (fee US$100)", who: "you", official: true, note: "LaunchX says programs can fill, and the application may close before this date." }
+        ],
+        asks: {
+          parent: { to: "parent", title: "Talk to a parent about LaunchX", subject: "Can we talk about LaunchX this summer?", hint: "LaunchX is a big cost, so talk about it before you apply. Financial awards are available.", msg: "Hi [Mom/Dad/______],\n\nI'd like to apply to LaunchX's Online Entrepreneurship program. For five weeks this summer, full time and online, I'd be on a team with high school students from around the world, building a real startup and pitching it on Demo Day. Tuition is US$7,495, but LaunchX offers financial awards, and applying early lowers the application fee. It's selective, so I may not get in. Could we talk about it? The final deadline is {deadline}.\n\nDetails: {link}" }
+        },
+        dates: [
+          { d: "2027-01-21", k: "deadline", t: "Early deadline: application fee US$75" },
+          { d: "2027-03-04", k: "deadline", t: "Financial award deadline: apply by now to be considered for aid" },
+          { d: "2027-03-31", k: "deadline", t: "Final deadline. The application may close earlier if programs fill." },
+          { d: "2027-07-05", k: "event", t: "Program starts (online, until August 6)" },
+          { d: "2027-08-06", k: "event", t: "Program ends" }
+        ],
+        about: {
+          is: { t: "A five-week online summer program where high school students from around the world work in teams to launch a real startup.", q: ["The Entrepreneurship Program gives you hands-on experience launching a real startup as a high school student.", "Online (Worldwide)", "LaunchX’s Online Entrepreneurship Summer Program begins July 5 until August 6."] },
+          do: [
+            { t: "Take your startup from a blank page to real customers: prototyping, selling and building with your team", q: ["You'll build a real startup from a blank page to real customers, prototyping, selling, and building alongside your team."] },
+            { t: "Interview customers, build a prototype with no-code and AI tools, and make a financial model", q: ["You'll conduct real customer discovery interviews", "You'll build your Proof-of-Concept, Prototypes and MVPs with no-code, AI tools", "Build your startup's financial model from the ground up"] },
+            { t: "Pitch your venture on Demo Day to real panelists", q: ["present your venture on Demo Day in front of real panelists and peers"] }
+          ],
+          why: [
+            { t: "You're teamed with students from around the world, matched to complement your skills", q: ["We use a unique teaming formula that pairs you with other Launchies to complement your skill set", "Work with a diverse community of students from around the world."] },
+            { t: "Founders and experts share their stories and answer your questions live", q: ["Founders and experts share their real story with high school entrepreneurs, online or in person."] }
+          ]
+        },
+        parent: [
+          { t: "US$7,495 tuition", s: "Plus an application fee (US$75 by January 21, US$100 after). A non-refundable deposit secures a spot once they're admitted. Financial awards are available." },
+          { t: "Full time for five weeks", s: "Online, from July 5 to August 6, 2027." },
+          { t: "Selective", s: "LaunchX says its acceptance rate has been about 10% to 30% since 2013. Selected applicants are interviewed." }
+        ],
+        src: { url: "https://www.launchx.com/program/online-entrepreneurship", name: "launchx.com", kind: "organizer" }
       }
     ]
   };

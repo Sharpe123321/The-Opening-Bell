@@ -29,11 +29,18 @@ function norm(s) {
     .replace(/\s+/g, " ").replace(/ ([:;,.!?])/g, "$1").trim();
 }
 
+// A Google Doc draws its text with scripts, so read the plain-text export of the same document.
+// Receipts keep the normal link, which is the one people can open.
+function readableUrl(url) {
+  const doc = url.match(/^https:\/\/docs\.google\.com\/document\/d\/([\w-]+)/);
+  return doc ? `https://docs.google.com/document/d/${doc[1]}/export?format=txt` : url;
+}
+
 // Some sites answer automated readers with a bot check instead of the page. SiteGround,
 // for one, sends HTTP 202 and a tiny captcha redirect. Anything but a 200 is reported as
 // unreadable, never as changed quotes, so nobody rewrites a quote that's still on the page.
 async function fetchText(url) {
-  const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0", "Accept": "text/html,application/xhtml+xml", "Accept-Language": "en-CA,en;q=0.9" }, redirect: "follow" });
+  const res = await fetch(readableUrl(url), { headers:{ "User-Agent": "Mozilla/5.0", "Accept": "text/html,application/xhtml+xml", "Accept-Language": "en-CA,en;q=0.9" }, redirect: "follow" });
   if (res.status !== 200) throw new Error(res.headers.get("sg-captcha") ? `bot check instead of the page, HTTP ${res.status}` : `HTTP ${res.status}`);
   return norm(pageText(await res.text()));
 }
