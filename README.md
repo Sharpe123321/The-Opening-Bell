@@ -16,14 +16,14 @@ Find business competitions and programs for Ontario high school students, with e
 
 ## Design rules
 
-The first screen is a Toronto skyline drawn in code (`lib/skyline.js`): daytime in light mode, evening in dark mode. Below it: how Cluedrop works, then Discover (every activity as a card, with search and filters). Saved shows the next thing to do for each saved activity. Each activity has its own page at `/l/<id>`, with a side panel of key facts on a computer. Light mode is the default and the switch at the top changes it.
+The first screen is a Toronto skyline drawn in code (`lib/skyline.js`): daytime in light mode, evening in dark mode. Below it: Discover (every activity as a card, with search and filters). Saved shows the next thing to do for each saved activity. Each activity has its own page at `/l/<id>`, with a side panel of key facts on a computer. Light mode is the default and the switch at the top changes it.
 
 - One typeface, Instrument Sans, in sentence case. No small all-caps labels.
 - Colours are navy and lake blues with a fresh teal. Each status colour means one thing: teal is open, amber is 30 days or less, red is 7 days or less or overdue, grey is not open yet or closed.
 - Numbers on the page come from the data (for example, the count of verified opportunities). Never round them up.
 - No decorative separators, arrows, or icons that don't do something.
 - Nothing that depends on a school board's calendar, because Ontario boards set their own dates.
-- Motion is one system: one easing (`--ease`) and one short rise (`--rise`) for everything. The sky lags behind the city as you scroll, and below the city the same sky carries on behind the page: its clouds keep sinking at the same pace behind How it works and the Discover cards, tucked behind their edges (inside the column on phones), and the sky clears before the reading at the end. The header frosts over once content slides under it, and each section rises in once, the first time it comes into view. Only `opacity` and transforms are animated. The browser's own scrolling is never taken over, and all of it switches off when the device asks for reduced motion. Repaints (a filter, a save) and the Back button never replay animations.
+- Motion is one system: one easing (`--ease`) and one short rise (`--rise`) for everything. The sky lags behind the city as you scroll, and below the city the same sky carries on behind the page: its clouds keep sinking at the same pace behind the Discover cards, tucked behind their edges (inside the column on phones), and the sky clears before the reading at the end. The header frosts over once content slides under it, and each section rises in once, the first time it comes into view. Only `opacity` and transforms are animated. The browser's own scrolling is never taken over, and all of it switches off when the device asks for reduced motion. Repaints (a filter, a save) and the Back button never replay animations.
 
 ## Privacy
 

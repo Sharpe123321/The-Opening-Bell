@@ -100,23 +100,6 @@ a.chip{padding:7px 12px}
 .drift::after{content:"";position:absolute;left:0;right:0;top:0;height:160px;background:linear-gradient(var(--bg),transparent)}
 .clear{padding-bottom:112px;background:linear-gradient(transparent,var(--bg) 200px)}
 
-/* How it works */
-.how .h2{margin-top:40px}
-.how-steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.how-steps>li{padding:18px;border-radius:18px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
-.hn{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--ink);font-weight:700}
-.how-steps h3{margin-top:10px;font-size:18px;font-weight:700}
-.how-steps p{margin-top:4px;color:var(--sub);line-height:1.5}
-.mini{margin-top:14px;padding:12px;border-radius:14px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);pointer-events:none}
-.mini .card{padding:0;background:none;box-shadow:none;grid-template-columns:52px minmax(0,1fr)}
-.mini .tile{height:52px}
-.mini-step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
-.mini-step .ck{width:24px;height:24px}
-.mini-step b{display:block;font-weight:600;line-height:1.35}
-.mini-step .btn{margin-top:8px}
-.mini-cal{padding:2px 0 2px 12px;border-left:4px solid var(--primary)}
-.mini-cal small{display:block;color:var(--sub);font-size:13px}
-.mini-cal b{display:block;margin:2px 0;font-weight:600;line-height:1.35}
 
 /* Discover */
 .discover{scroll-margin-top:24px}
@@ -294,7 +277,6 @@ a.card:hover{box-shadow:inset 0 0 0 1.5px var(--primary)}
 /* Two columns of cards from tablet width */
 @media (min-width:700px){
   .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .how-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 /* Computer: header links instead of tabs, a wide skyline, three columns of cards, and a side panel on activity pages */
 @media (min-width:900px){
@@ -317,7 +299,6 @@ a.card:hover{box-shadow:inset 0 0 0 1.5px var(--primary)}
   .hero h1{font-size:68px}
   .hero-sub{font-size:19px;margin-top:18px}
   .hero-search{margin-top:28px}
-  .how .h2{margin-top:56px}
   .discover .h2{margin-top:60px}
   .lg{font-size:36px}
   .lpage{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"head side" "body side";column-gap:56px}
