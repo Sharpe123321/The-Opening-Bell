@@ -225,7 +225,7 @@
    * time it comes into view. Everything is skipped when the device asks for less motion. */
   const lessMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const REVEAL = [".disc-head", ".fchips", "#results > .grp", "#results > .cards > li", "#results > .scope", "#results > .empty",
-    ".about > section", ".about > .fine", ".lhead", ".lside", ".lbody > :not(.desc)", ".desc > section",
+    ".notify", ".about > section", ".about > .fine", ".lhead", ".lside", ".lbody > :not(.desc)", ".desc > section",
     ".main:not(.explore) > :not(.lpage):not(.cards)", ".main:not(.explore) > .cards > li"].join(",");
   const SKY_LAG = 0.5; /* the sky holds back this share of the scroll, so it feels far behind the city */
   let io = null, hero = null, heroH = 0, sky = [], drift = null, hd = null, ticking = false;
@@ -397,12 +397,21 @@
       '<div id="results">' + listHtml() + "</div></section>";
     /* Everything below the skyline sits in front of the same sky, so its clouds can keep sinking behind it.
      * The sky clears for the reading at the end. */
-    return hero + '<div class="below"><div class="drift" aria-hidden="true"><div class="drift-sky"></div></div>' + discover + '<div class="clear"><div class="wrap">' + aboutHtml() + "</div></div></div>";
+    return hero + '<div class="below"><div class="drift" aria-hidden="true"><div class="drift-sky"></div></div>' + discover + '<div class="clear"><div class="wrap">' + notifyHtml() + aboutHtml() + "</div></div></div>";
+  }
+  /* Email signup. The address goes to our newsletter service (beehiiv) through /api/subscribe and nowhere else. */
+  function notifyHtml() {
+    return '<section class="notify" aria-labelledby="notifyH"><h2 class="h2" id="notifyH">Never miss an opportunity</h2>' +
+      '<p class="notify-sub">Get an email when a new competition or program goes live, or when a deadline is close.</p>' +
+      '<form class="notify-form" data-notify novalidate><label class="notify-lbl" for="nEmail">Email address</label>' +
+      '<div class="notify-row"><input id="nEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>' +
+      '<button type="submit" class="btn">Subscribe</button></div>' +
+      '<p class="notify-msg" role="status" aria-live="polite">Only student opportunities. Unsubscribe whenever you like.</p></form></section>';
   }
   function aboutHtml() {
     return '<div class="about">' +
       '<section aria-labelledby="checkH"><h2 class="h2" id="checkH">How we check facts</h2><p>Every fact here is quoted from the organizer’s own page. Each activity’s page ends with the exact sentences and where they came from.</p><p>A script re-reads those pages to catch changes. Every date is the organizer’s own. When they haven’t posted one, we say so instead of guessing. “By” dates on steps are our advice.</p></section>' +
-      '<section aria-labelledby="privH"><h2 class="h2" id="privH">Your privacy</h2><p>No accounts, no email, no tracking cookies. Your grade, your saves and your ticks are kept only in your own browser.</p><p>Messages and calendar files are made on your device. Nothing about you is sent to us.</p></section>' +
+      '<section aria-labelledby="privH"><h2 class="h2" id="privH">Your privacy</h2><p>No accounts and no tracking cookies. Your grade, your saves and your ticks are kept only in your own browser.</p><p>If you subscribe, your email address is kept by our newsletter service, beehiiv, and used only to send you Cluedrop updates. Every email has an unsubscribe link.</p><p>Messages and calendar files are made on your device. Nothing about you is sent to us.</p></section>' +
       '<p class="fine">Grades mean your grade in the ' + esc(D.SEASON) + " school year. For next year’s rounds, we list the grades that will still be eligible when they open. Always confirm details with the organizer before you apply. Cluedrop is independent and isn’t affiliated with any organizer listed. Last checked " + esc(C.fmt(D.CHECKED)) + ".</p></div>";
   }
 
@@ -634,10 +643,27 @@
     drawDrift(false);
   });
   document.addEventListener("submit", e => {
+    if (e.target.matches("[data-notify]")) { e.preventDefault(); subscribe(e.target); return; }
     if (!e.target.matches("[data-search]")) return;
     e.preventDefault();
     const d = $("#discover"); if (d) d.scrollIntoView({ behavior: lessMotion.matches ? "auto" : "smooth" });
   });
+  function subscribe(form) {
+    const input = form.querySelector("input"), btn = form.querySelector("button"), msg = form.querySelector(".notify-msg");
+    const email = input.value.trim();
+    const say = (text, bad) => { msg.textContent = text; msg.classList.toggle("bad", !!bad); input.setAttribute("aria-invalid", bad === "field" ? "true" : "false"); };
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say("Enter an email address like you@example.com.", "field"); input.focus(); return; }
+    btn.disabled = true; btn.textContent = "Subscribing…";
+    fetch("/api/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email }) })
+      .then(r => r.json().catch(() => ({})).then(j => ({ ok: r.ok, j })))
+      .then(({ ok, j }) => {
+        if (!ok) throw new Error(j.error || "");
+        form.classList.add("done"); input.value = "";
+        say("You’re in. Check your inbox to confirm your email.");
+        btn.textContent = "Subscribed";
+      })
+      .catch(err => { say(err.message || "Couldn’t subscribe right now. Try again in a minute.", true); btn.disabled = false; btn.textContent = "Subscribe"; });
+  }
   document.addEventListener("click", e => {
     let t, ctx;
     if (e.target.closest("[data-close]") || e.target.id === "scrim") { closeSheet(); return; }
